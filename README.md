@@ -23,10 +23,14 @@ Then visit http://localhost:8000.
 
 Every push to `main` redeploys the site through GitHub Pages (Settings → Pages → Deploy from branch `main`, folder `/`).
 
-## Custom domain (moving off Squarespace)
+## Custom domain
 
-1. In the repo, go to **Settings → Pages → Custom domain**, enter `marisabloodgood.com`, and save. GitHub adds a `CNAME` file.
-2. At your domain's DNS provider, replace the Squarespace records:
-   - `A` records for `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - `CNAME` for `www`: `<your-github-username>.github.io`
-3. Once the certificate is issued, tick **Enforce HTTPS**.
+The site is served at https://marisabloodgood.com. The `CNAME` file in this repo tells GitHub Pages which domain to use, so don't delete it.
+
+The domain was bought through Google Workspace. Its registration is held by Squarespace Domains, and it renews through Workspace billing.
+
+- **DNS lives in Squarespace, not in Google:** go to account.squarespace.com, open Domains, then marisabloodgood.com, then DNS Settings. Sign in with Google as `mb@marisabloodgood.com`. The Admin console links there from Account → Domains → Manage domains → View details → "Manage domain (via Squarespace)".
+- **Website records**, under Custom records:
+  - `A` records for `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+  - `CNAME` for `www`: `marisabloodgood.github.io`
+- **Email records** (MX, SPF, DKIM) point to Google Workspace. Leave them alone, or `mb@marisabloodgood.com` will stop receiving mail.
